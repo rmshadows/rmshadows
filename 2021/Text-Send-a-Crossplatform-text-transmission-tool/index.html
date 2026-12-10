@@ -266,7 +266,7 @@
               
             </div>
             <h1>Text Send a Crossplatform text transmission tool</h1>
-            <h2 class="subheading">Text Send是一款跨平台的文字互传应用。</h2>
+            <h2 class="subheading">Text Send 是一款局域网文字（现在也能传文件）互传应用。</h2>
             <span class="meta">
               Posted by Ryan Yim on
               2021-09-09
@@ -277,11 +277,11 @@
             <!-- WordCount start -->
             <div class="blank_box"></div>
             <span class="meta">
-              Estimated Reading Time <span class="post-count">4</span> Minutes
+              Estimated Reading Time <span class="post-count">9</span> Minutes
             </span>
             <div class="blank_box"></div>
             <span class="meta">
-              Words <span class="post-count">1.4k</span> In Total
+              Words <span class="post-count">2.7k</span> In Total
             </span>
             <div class="blank_box"></div>
             <!-- WordCount end -->
@@ -344,6 +344,43 @@
       <div class="col-lg-8 col-lg-offset-1 col-md-10 col-md-offset-1 post-container">
 
         <blockquote>
+<p>2026 年 12 月，TextSend 出了 5.0。电脑 5.0.79，安卓 5.0.18，uTools 也是 5.0.18。和文末那篇 3.1 不是一套东西，旧客户端连不上。</p>
+</blockquote>
+<h2 id="隔了几年"><a href="#隔了几年" class="headerlink" title="隔了几年"></a>隔了几年</h2><p>3.1 那会儿只能在局域网里传字。手机语音识别完，字直接打到电脑正在输入的地方，剪贴板里也有一份。这个用法我现在还是这么用。</p>
+<p>用着用着不够了。一段字传完，接着想丢个文件；朋友手机上没装这个 App，也不想为了传一句话先去下安装包。于是协议重写了一遍，连接串变成 <code>ts://…</code>，正文用 AES-GCM。文件会落到两边的「下载/TextSend」，断了可以接着传。没装客户端的话，用浏览器打开电脑上的兼容模式页面就行。</p>
+<p>安装包在仓库的 Release 里：</p>
+<ul>
+<li>电脑：<a href="https://github.com/rmshadows/TextSend_Desktop" target="_blank" rel="noopener">GitHub</a> · <a href="https://gitee.com/rmshadows/TextSend_Desktop" target="_blank" rel="noopener">Gitee</a>（Java 17，Linux 上我自己在用，Windows 用打包脚本打 exe）</li>
+<li>安卓 8 以上：<a href="https://github.com/rmshadows/TextSend_Android" target="_blank" rel="noopener">GitHub</a> · <a href="https://gitee.com/rmshadows/TextSend_Android" target="_blank" rel="noopener">Gitee</a></li>
+<li>uTools：<a href="https://github.com/rmshadows/TextSend_Utool" target="_blank" rel="noopener">GitHub</a></li>
+</ul>
+<p>逐条更新记录还是放在仓库 README 里，这里不抄。</p>
+<p>有人会拿它和 <a href="https://github.com/localsend/localsend" target="_blank" rel="noopener">LocalSend</a> 比。LocalSend 是把文件递给对方，对方点了接受才开始传，而且有 iPhone。TextSend 是把字打进你正在打字的那个框。要在各系统之间丢文件，用 LocalSend；要手机说、电脑写，用这个。</p>
+<h2 id="现在怎么用"><a href="#现在怎么用" class="headerlink" title="现在怎么用"></a>现在怎么用</h2><p>电脑和手机还是要在同一个 Wi‑Fi。Windows 记得给 <strong>54300</strong> 放行；如果开了下面说的「局域网探测」，同一个端口的 <strong>UDP</strong> 也要放，不然手机列表里看不到电脑。</p>
+<h3 id="电脑当服务端"><a href="#电脑当服务端" class="headerlink" title="电脑当服务端"></a>电脑当服务端</h3><p>打开后选网卡、端口（默认 54300），点启动。对面连进来之前，会先在「待授权」里停一下，两边屏幕上是同一串核对码，对得上再点允许。PIN 和长密钥可以单击复制。</p>
+<p><img src="v5/pc-auth.png" alt="电脑服务端。有人请求接入时，先对一下那串核对码"></p>
+<p>字还是打在「发送内容」里发出去。文件拖进窗口，或者点浏览，在列表里点中要发的那几个，再点发送。底栏能看到进度和速度，发到一半可以取消，下次同一份文件会从断的地方继续。</p>
+<p><img src="v5/pc-send.png" alt="选中文件之后再发，底栏有进度"></p>
+<h3 id="手机"><a href="#手机" class="headerlink" title="手机"></a>手机</h3><p>客户端不用先填一长串。右下角照旧可以扫电脑上的二维码；手头有连接串就点「粘贴 ts://」。IP、端口、8 位 PIN 也能手填。</p>
+<p><img src="v5/android-client.jpg" alt="安卓客户端"></p>
+<p>两边都打开「局域网探测」之后，手机会把同一网段里正在监听的 TextSend 列出来。点那一台，就是向电脑请求授权，回到上面那张图里对核对码。</p>
+<p><img src="v5/android-discover.jpg" alt="同一局域网里看到的设备，点一下请求授权"></p>
+<p>手机自己也能当服务端。菜单里切换过去，选地址、看 PIN 和二维码。旁边有个「发到」：默认谁都发；只发 App 时，浏览器那一头收不到；只发兼容，就只给网页。</p>
+<p><img src="v5/android-server.jpg" alt="安卓当服务端"></p>
+<h3 id="对方没装-App"><a href="#对方没装-App" class="headerlink" title="对方没装 App"></a>对方没装 App</h3><p>电脑或手机的服务页里有「兼容模式」，默认另开 <strong>54301</strong>，和 App 的 54300 分开。三档里同时只能开一档：A 是明文，同一 Wi‑Fi 里看得到流量的人都能读，别拿它传密码；B 把正文加密，不用装证书；C 再套一层 HTTPS，证书可以不装，浏览器会提示不受信任。</p>
+<p>手机上长按「复制链接」会变成「浏览器」，手指还在按钮上松开就用浏览器打开。</p>
+<p><img src="v5/android-compat.jpg" alt="安卓上的兼容模式，这一张开的是 B"></p>
+<p>对方用手机浏览器打开之后，就是一张网页：写字、选图片、选文件，文件夹要看浏览器给不给。右下角那个圆点，点一下出菜单，长按直接发送。</p>
+<p><img src="v5/web.png" alt="没装 App 时，用浏览器收发"></p>
+<h3 id="设置里我实际会动的几项"><a href="#设置里我实际会动的几项" class="headerlink" title="设置里我实际会动的几项"></a>设置里我实际会动的几项</h3><p>安卓设置分成「一般」和「兼容模式」。语言默认中文，不跟系统走，想用英文就在这里切。主题有默认、暗色、纸墨、石板。连接保活默认关着，安卓 14 上如果一切到相册就掉线，可以打开，状态栏会留一条通知，别划掉。探测也默认关，不用发现设备就别开。</p>
+<p><img src="v5/android-settings.jpg" alt="语言、主题、保活、探测"></p>
+<p>「兼容模式」这一页默认全关：网页黑名单、8 位短码进页（不是 App 的 PIN）、短码定时更换、扫码先经过你自己的 https 页面再跳回局域网。最后这项是给 iPhone 相机准备的，它经常不愿意直接打开 <code>http://</code> 开头的地址。</p>
+<p><img src="v5/android-web-settings.jpg" alt="这些都默认关着"></p>
+<h3 id="安卓-14-连不上电脑"><a href="#安卓-14-连不上电脑" class="headerlink" title="安卓 14 连不上电脑"></a>安卓 14 连不上电脑</h3><p>我在努比亚上碰到过：提示像 PIN 错了，其实不是。系统的「网络加速 / 智能双通道」把 Wi‑Fi 和蜂窝绑在一起，手机发出去的握手走不回局域网，电脑那边一直读不到。</p>
+<p>连之前开飞行模式，再只开 Wi‑Fi；或者把网络加速关掉。电脑上如果有线、无线、USB 网卡都在 <code>192.168</code> 段，尽量只留一张，免得包从一张网卡出去、从另一张回来。</p>
+<hr>
+<p>下面是 2021 年写的 3.1，界面和协议都换过了，留着当记录。</p>
+<h2 id="旧文（Desktop-3-1-2-Android-3-1-3）"><a href="#旧文（Desktop-3-1-2-Android-3-1-3）" class="headerlink" title="旧文（Desktop 3.1.2 / Android 3.1.3）"></a>旧文（Desktop 3.1.2 / Android 3.1.3）</h2><blockquote>
 <p>新版本的Text Send  (Desktop：3.1.2，Android：3.1.3)已经发布！新增二维码扫描连接功能！</p>
 </blockquote>
 <h2 id="功能"><a href="#功能" class="headerlink" title="功能"></a>功能</h2><p>在Linux、Windows、Android三个平台相互传输文字（局域网中，比如同一个Wifi下）。</p>
@@ -662,7 +699,7 @@
           <div id="toc" class="toc-article">
             <strong class="toc-title">Contents</strong>
             
-              <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#功能"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">功能</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#起因"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">起因</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#演示视频"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">演示视频</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#发布信息"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">发布信息</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#基本信息"><span class="toc-nav-number">4.1.</span> <span class="toc-nav-text">基本信息</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#电脑客户端"><span class="toc-nav-number">4.2.</span> <span class="toc-nav-text">电脑客户端</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#安卓客户端"><span class="toc-nav-number">4.3.</span> <span class="toc-nav-text">安卓客户端</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#使用说明"><span class="toc-nav-number">5.</span> <span class="toc-nav-text">使用说明</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#桌面端"><span class="toc-nav-number">5.1.</span> <span class="toc-nav-text">桌面端</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#按键功能"><span class="toc-nav-number">5.1.1.</span> <span class="toc-nav-text">按键功能</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#使用方法"><span class="toc-nav-number">5.1.2.</span> <span class="toc-nav-text">使用方法</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#移动端"><span class="toc-nav-number">5.2.</span> <span class="toc-nav-text">移动端</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#按键功能-1"><span class="toc-nav-number">5.2.1.</span> <span class="toc-nav-text">按键功能</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#使用方法-1"><span class="toc-nav-number">5.2.2.</span> <span class="toc-nav-text">使用方法</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-5"><a class="toc-nav-link" href="#手机连接电脑"><span class="toc-nav-number">5.2.2.1.</span> <span class="toc-nav-text">手机连接电脑</span></a></li><li class="toc-nav-item toc-nav-level-5"><a class="toc-nav-link" href="#手机连接手机"><span class="toc-nav-number">5.2.2.2.</span> <span class="toc-nav-text">手机连接手机</span></a></li></ol></li></ol></li></ol></li></ol>
+              <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#隔了几年"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">隔了几年</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#现在怎么用"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">现在怎么用</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#电脑当服务端"><span class="toc-nav-number">2.1.</span> <span class="toc-nav-text">电脑当服务端</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#手机"><span class="toc-nav-number">2.2.</span> <span class="toc-nav-text">手机</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#对方没装-App"><span class="toc-nav-number">2.3.</span> <span class="toc-nav-text">对方没装 App</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#设置里我实际会动的几项"><span class="toc-nav-number">2.4.</span> <span class="toc-nav-text">设置里我实际会动的几项</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#安卓-14-连不上电脑"><span class="toc-nav-number">2.5.</span> <span class="toc-nav-text">安卓 14 连不上电脑</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#旧文（Desktop-3-1-2-Android-3-1-3）"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">旧文（Desktop 3.1.2 &#x2F; Android 3.1.3）</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#功能"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">功能</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#起因"><span class="toc-nav-number">5.</span> <span class="toc-nav-text">起因</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#演示视频"><span class="toc-nav-number">6.</span> <span class="toc-nav-text">演示视频</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#发布信息"><span class="toc-nav-number">7.</span> <span class="toc-nav-text">发布信息</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#基本信息"><span class="toc-nav-number">7.1.</span> <span class="toc-nav-text">基本信息</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#电脑客户端"><span class="toc-nav-number">7.2.</span> <span class="toc-nav-text">电脑客户端</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#安卓客户端"><span class="toc-nav-number">7.3.</span> <span class="toc-nav-text">安卓客户端</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#使用说明"><span class="toc-nav-number">8.</span> <span class="toc-nav-text">使用说明</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#桌面端"><span class="toc-nav-number">8.1.</span> <span class="toc-nav-text">桌面端</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#按键功能"><span class="toc-nav-number">8.1.1.</span> <span class="toc-nav-text">按键功能</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#使用方法"><span class="toc-nav-number">8.1.2.</span> <span class="toc-nav-text">使用方法</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#移动端"><span class="toc-nav-number">8.2.</span> <span class="toc-nav-text">移动端</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#按键功能-1"><span class="toc-nav-number">8.2.1.</span> <span class="toc-nav-text">按键功能</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#使用方法-1"><span class="toc-nav-number">8.2.2.</span> <span class="toc-nav-text">使用方法</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-5"><a class="toc-nav-link" href="#手机连接电脑"><span class="toc-nav-number">8.2.2.1.</span> <span class="toc-nav-text">手机连接电脑</span></a></li><li class="toc-nav-item toc-nav-level-5"><a class="toc-nav-link" href="#手机连接手机"><span class="toc-nav-number">8.2.2.2.</span> <span class="toc-nav-text">手机连接手机</span></a></li></ol></li></ol></li></ol></li></ol>
             
           </div>
         
